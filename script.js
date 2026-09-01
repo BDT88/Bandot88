@@ -9,7 +9,7 @@ const promotions = [
       '<li>Minimal deposit untuk mengikuti promo adalah Rp25.000.</li>' +
       '<li>Garansi Kekalahan tidak dapat digabung dengan bonus atau promo lainnya.</li>' +
       '<li>Syarat Withdrawal (WD) turnover sebesar 10x dari total Deposit + Bonus Garansi Kekalahan.</li>' +
-      '<li>Klaim melalui WhatsApp, nomor wajib sama dengan yang didaftarkan pada akun, dan bergabung dengan Telegram Group <a class="promo-inline-link" data-preserve-href="true" href="https://bandot88register.xyz/telegram-group" target="_blank" rel="noopener noreferrer">[LINK]</a> untuk mendapatkan info terbaru.</li>' +
+      '<li>Klaim melalui <a class="promo-inline-link" data-preserve-href="true" href="https://caribandot.com/whataspp" target="_blank" rel="noopener noreferrer">WhatsApp</a>, nomor wajib sama dengan yang didaftarkan pada akun, dan bergabung dengan Telegram Group <a class="promo-inline-link" data-preserve-href="true" href="https://caribandot.com/telegram-group" target="_blank" rel="noopener noreferrer">[LINK]</a> untuk mendapatkan info terbaru.</li>' +
       '<li>Member tidak diperbolehkan melakukan deposit kembali sebelum saldo dari Bonus Garansi Kekalahan 100% berhasil di-WD atau habis.</li>' +
       '<li>Promo hanya berlaku untuk permainan Slot dan tidak berlaku untuk permainan Slot 3-Line, seperti Money Roll, 888 Gold, dan Provider Joker.</li>' +
       '<li>Promo tidak dapat diklaim apabila member sudah pernah melakukan Withdrawal (WD) atau penarikan dana sebelumnya.</li>' +
@@ -25,8 +25,8 @@ const promotions = [
     description:
       '<h3 class="detail-heading">Syarat dan Ketentuan:</h3>' +
       '<ol class="detail-list">' +
-      '<li>Download APK BANDOT88 melalui link : https://bandot88register.xyz/apk  dan gabung grup Telegram https://bandot88register.xyz/telegram-group  untuk mendapat kredit sebesar Rp 10.000.</li>' +
-      '<li>Klaim ke CS melalui Telegram https://bandot88register.xyz/telegramcs dan lampirkan bukti download APK dan bergabung grup Telegram.</li>' +
+      '<li>Download APK BANDOT88 melalui <a class="promo-inline-link" data-preserve-href="true" href="https://caribandot.com/apk" target="_blank" rel="noopener noreferrer">Link APK</a> dan gabung <a class="promo-inline-link" data-preserve-href="true" href="https://caribandot.com/telegram-group" target="_blank" rel="noopener noreferrer">Telegram Group</a> untuk mendapat kredit sebesar Rp 10.000.</li>' +
+      '<li>Klaim ke CS melalui <a class="promo-inline-link" data-preserve-href="true" href="https://caribandot.com/telegramcs" target="_blank" rel="noopener noreferrer">Telegram CS</a> dan lampirkan bukti download APK dan bergabung grup Telegram.</li>' +
       '<li>1 User ID hanya bisa melakukan 1x klaim.</li>' +
       '<li>Sudah pernah melakukan deposit dengan total deposit minimal 100.000 dan total bettingan (turnover) 50.000 di situs BANDOT88.</li>' +
       '<li>Tidak diperbolehkan menggunakan 2 user ID atau Lebih untuk klaim bonus ini.</li>' +
@@ -154,7 +154,20 @@ const config = {
     primaryDark:  "#0a4a26",
     primaryDeep:  "#002311"
   },
-  link: "https://bandot88register.xyz/bdtbonus50"
+  links: {
+    daftar:        "https://caribandot.com/pahlawangela",
+    login:         "https://caribandot.com/pahlawangela",
+    apk:           "https://caribandot.com/apk",
+    rtp:           "https://caribandot.com/rtp",
+    promo:         "https://caribandot.com/promo",
+    livechat:      "https://caribandot.com/livechat",
+    whatsapp:      "https://caribandot.com/whataspp",
+    telegramCs:    "https://caribandot.com/telegramcs",
+    telegramGroup: "https://caribandot.com/telegram-group",
+    pengaduan:     "https://caribandot.com/pengaduan",
+    alternatif:    "https://caribandot.com/alternatif",
+    facebook:      "https://caribandot.com/facebook"
+  }
 };
 
 const FILTER_ALL = "all";
@@ -221,19 +234,30 @@ function applyConfig() {
   applyLinkTargets();
 }
 
+function setExternalLink(selector, url) {
+  if (!isValidUrl(url)) return;
+  var el = document.querySelector(selector);
+  if (!el) return;
+  el.href = url;
+  el.target = "_blank";
+  el.rel = "noopener noreferrer";
+}
+
 function applyLinkTargets() {
-  if (typeof config.link !== "string" || !config.link) {
-    console.warn("[config] link is empty or not a string");
-    return;
-  }
-  if (!isValidUrl(config.link)) {
-    console.warn("[config] link is not a valid URL:", config.link);
-    return;
-  }
-  var anchors = document.querySelectorAll(".app a[href]");
-  anchors.forEach(function (a) {
-    if (a.dataset.preserveHref === "true") return;
-    a.href = config.link;
+  var links = config.links || {};
+
+  // Header
+  setExternalLink(".register-btn", links.daftar);
+  setExternalLink(".logo-link", links.alternatif);
+  setExternalLink(".icon-btn", links.alternatif);
+
+  // Bottom navigation
+  var navItems = document.querySelectorAll(".bottom-nav .nav-item");
+  var navUrls = [links.alternatif, links.apk, links.login, links.promo, links.livechat];
+  navItems.forEach(function (a, index) {
+    var url = navUrls[index];
+    if (!isValidUrl(url)) return;
+    a.href = url;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
   });
@@ -349,7 +373,7 @@ function buildCard(p) {
   meta.appendChild(titleEl);
 
   var btn = document.createElement("a");
-  btn.href = (typeof config.link === "string" && config.link) ? config.link : "#";
+  btn.href = "#";
   btn.className = "detail-btn";
   btn.textContent = "Detail";
   meta.appendChild(btn);
