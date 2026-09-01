@@ -9,7 +9,7 @@ const promotions = [
       '<li>Minimal deposit untuk mengikuti promo adalah Rp25.000.</li>' +
       '<li>Garansi Kekalahan tidak dapat digabung dengan bonus atau promo lainnya.</li>' +
       '<li>Syarat Withdrawal (WD) turnover sebesar 10x dari total Deposit + Bonus Garansi Kekalahan.</li>' +
-      '<li>Klaim melalui <a class="promo-inline-link" data-preserve-href="true" href="https://caribandot.com/whataspp" target="_blank" rel="noopener noreferrer">WhatsApp</a>, nomor wajib sama dengan yang didaftarkan pada akun, dan bergabung dengan Telegram Group <a class="promo-inline-link" data-preserve-href="true" href="https://caribandot.com/telegram-group" target="_blank" rel="noopener noreferrer">[LINK]</a> untuk mendapatkan info terbaru.</li>' +
+      '<li>Klaim melalui <a class="promo-inline-link" data-preserve-href="true" href="https://bandot88register.xyz/whatsappCRM" target="_blank" rel="noopener noreferrer">WhatsApp</a>, nomor wajib sama dengan yang didaftarkan pada akun, dan bergabung dengan <a class="promo-inline-link" data-preserve-href="true" href="https://caribandot.com/telegram-group" target="_blank" rel="noopener noreferrer">Telegram Group</a> untuk mendapatkan info terbaru.</li>' +
       '<li>Member tidak diperbolehkan melakukan deposit kembali sebelum saldo dari Bonus Garansi Kekalahan 100% berhasil di-WD atau habis.</li>' +
       '<li>Promo hanya berlaku untuk permainan Slot dan tidak berlaku untuk permainan Slot 3-Line, seperti Money Roll, 888 Gold, dan Provider Joker.</li>' +
       '<li>Promo tidak dapat diklaim apabila member sudah pernah melakukan Withdrawal (WD) atau penarikan dana sebelumnya.</li>' +
@@ -161,7 +161,7 @@ const config = {
     rtp:           "https://caribandot.com/rtp",
     promo:         "https://caribandot.com/promo",
     livechat:      "https://caribandot.com/livechat",
-    whatsapp:      "https://caribandot.com/whataspp",
+    whatsapp:      "https://bandot88register.xyz/whatsappCRM",
     telegramCs:    "https://caribandot.com/telegramcs",
     telegramGroup: "https://caribandot.com/telegram-group",
     pengaduan:     "https://caribandot.com/pengaduan",
