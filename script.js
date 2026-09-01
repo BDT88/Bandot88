@@ -18,7 +18,8 @@ const promotions = [
       '<li>Syarat &amp; Ketentuan umum berlaku.</li>' +
       "</ul>",
     image: "assets/bannergaransi100.jpg?v=20260831-final",
-    type: "promotion"
+    type: "promotion",
+    alsoIn: ["event"]
   },
   {
     title: "EVENT BONUS 10K",
@@ -339,7 +340,10 @@ function renderList() {
 
   var data = activeFilter === FILTER_ALL
     ? promotions
-    : promotions.filter(function (p) { return p.type === activeFilter; });
+    : promotions.filter(function (p) {
+        return p.type === activeFilter ||
+          (Array.isArray(p.alsoIn) && p.alsoIn.indexOf(activeFilter) !== -1);
+      });
 
   data.forEach(function (p) {
     listEl.appendChild(buildCard(p));
